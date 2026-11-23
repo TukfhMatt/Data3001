@@ -63,6 +63,6 @@ Files are `data/P_{drogued|undrogued}_{res}deg_{tau}d_{box}.npz`, built by `conf
 ## Workflow
 
 - Before committing, run `python -m pyflakes agulhas tests` and `python -m pytest`. A change meant to leave results alone is checked by rerunning the affected steps on both regions and comparing every output byte for byte (CONTRIBUTING.md). [docs/pipeline.md](docs/pipeline.md) lists what each step reads and writes; add a row for any new step.
-- After finishing a pipeline step, update the checklist in `Research.md` with the key numbers, and the Status section of `README.md`.
+- After finishing a pipeline step, update the checklist in `Research.md` with the key numbers.
 - Notes, docs, docstrings and code comments describe only the current approach and current results. No change history ("previously…", "instead of…", "was X, now Y", old numbers kept for comparison): when something changes, rewrite the text as if the current approach had always been the plan. Git history holds the evolution.
 - Work on the `alex` branch (tracks `origin/alex`). Commit or push only when asked.

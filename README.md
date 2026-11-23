@@ -288,37 +288,3 @@ Every field of the file, and the oil, seasonal and coast variants, are in [docs/
 The coast operators from `coastal_stranding` (`data/P_{name}_coast_…npz`) are the same matrices with `stranded` split into six named coasts (`transport.COAST_LABELS`), so they have five more absorbing states; read them through `exit_labels`.
 
 At τ = 3.5 days: 1 week = 2 steps, 1 month ≈ 9 steps, 1 year ≈ 104 steps.
-
-## Status
-
-- [x] Data subset, exploration, grid coverage
-- [x] Time step: τ = 3.5 days (the velocity decorrelation time over the core region 10–40°E, 45–25°S is about 1.2–1.4 days)
-- [x] Transition matrices (drogued and undrogued)
-- [x] Region, grid and lag are parameters; matrices at 0.5°, 1° and 2° for both drogue types
-- [x] Shipping lanes over currents; candidate release points chosen and ranked
-- [x] Stranded state from GDP's record of drifters that ran aground in R (139 drifters, 18 of them drogued when they reached the coast); a stranding move takes the drogue status of its start, since the drogue flag often flips in a record's final hours (`drogue_loss`)
-- [x] Drifter bootstrap: 95% intervals on release-point fates, drogued vs undrogued differences, row stability
-- [x] Release-point maps at 1 week, 1 month, 1 year
-- [x] Held-out validation (5-fold by drifter): calibrated exits and stranding, beats persistence and mean-current advection by 28 days
-- [x] Held-out validation to one year: fates across R agree within 3.7 points at day 364 (undrogued from 105 drifters, drogued from only 14). Undrogued exits east are under-predicted by up to 4.4 points, the highest undrogued retention is overstated by about 10 points, and single release points cannot be tested at a year
-- [x] Sensitivity to τ and grid size: τ = 2–5 days gives the same results; 1° is used (0.5° adds no skill and has 50% thin drogued rows, 2° loses short-range skill and shifts one-year fates)
-- [x] Seasonal matrices, with a permutation test: no drogued seasonality beyond sampling noise, a small but real undrogued one
-- [x] Calendar-ordered seasonal forecast: for a release in each month, every step uses its season's matrix; one-year fates differ from the annual matrix by a median of 0.2 / 0.4 points (drogued / undrogued) at 1° and 0.4 / 0.7 at 2°, with 1.0% / 5.3% and 1.6% / 8.5% of estimates outside the annual 95% interval. Drogued seasonal rows are mostly replaced by the annual row (49–88%), so only the undrogued result is informative
-- [x] Chapman–Kolmogorov check: `P(3.5 d)^2` against direct 7-day transitions; median row TVD 0.243 / 0.173 for drogued / undrogued, almost all sampling noise (1.8% / 3.7% of rows above their 95% noise level)
-- [x] Coastal pooling: Natural Earth 50m conservative geographic filter reduces 103 candidates to 99 coastal cells, grouped into 44 short segments; 29 segments are reliable for both drogue types, while 15 remain thin and flagged
-- [x] ERA5 winds at every drifter position; oil matrix = undrogued + the missing 1.5% windage (undrogued carries 2.0%), with a drogued + 3.5% check
-- [x] Whole-box analysis: accumulation zones, exit zones, residence time, almost-invariant regions
-- [x] Stranding by coast: six named coasts, with intervals and days to strand, for drogued, undrogued, oil and the oil check
-- [x] Traffic-weighted exposure by coast and route, with sensitivity to the weights
-- [x] Release-risk atlas: every release cell and horizon, with intervals
-- [x] Spill hindcasts: Castillo de Bellver consistent on all three rules; Treasure inconclusive, because its cell has only 4 undrogued drifters and 1° is too coarse for a spill about 10 km offshore
-- [x] Oil windage range: 3%, 3.5% and 4% of the wind; windage changes how soon oil strands more than how much, and the coast ranking holds
-- [x] Packaging: one command runs every step (`python -m agulhas all`); a fresh clone in a fresh environment from `requirements.txt` reproduces every output table and matrix exactly; worked example for any release point
-- [x] Second region: the core pipeline on the Gulf Stream box, with no region-specific code changes
-- [x] Known features: the current's speed and path, the end of the westward jet (18.5°E), the Return Current's latitude (38.5°S), Cape Basin flow and the leakage share (27%) all agree with the fixed rules; the drogued fate divide (14.5°E) falls just west of its range
-- [x] Source and sink cells: about 10% of cells off the box edge are judged either, against 5% by chance, and the two drogue types barely agree (correlation 0.21), so retention and fates are the better guide
-- [x] Hypothesis tests: H1 supported, H2 supported in 7 of 8 lane cells (drogued is a lower bound), H3 supported from 17.5 days (at 14 days the undrogued operator beats advection in 3 of 5 folds)
-- [x] OpenDrift comparison at the release points: 6 of 13 points agree under the fixed rule, all on the Madagascar and Mozambique lanes and none of the six South African points; OpenDrift strands more, and a matrix built from OpenDrift's own moves reproduces its stranding (28% against 27%), so the gap comes from the data and how stranding is counted, not the method (method error TVD 0.07–0.18)
-- [x] OpenDrift Treasure hindcast: stranding and coast fit (all oil on the Atlantic and Cape coast within 3 days); Robben Island reached, Dassen Island not
-- [x] OpenDrift against held-out drifters (36,522 undrogued starts, 370 drifters): OpenDrift is closer to where the drifter went at every horizon to 28 days; median error 48 km against the matrix's 81 km at 3.5 days, and 253 km against 280 km at 28 days. Both beat persistence from 7 days
-- [x] OpenDrift for a year: at the release points (10 start dates, 364 days) the matrix and OpenDrift get closer over time (median TVD 0.34 at day 91, 0.25 at 182, 0.16 at 364); at a year 10 of 13 points are within 0.3 and 11 of 13 have the same largest outcome, while OpenDrift still strands more (55% against 36%). Against held-out drifters (a sample of 10,286 starts, 383 drifters) OpenDrift is closer for the first five weeks and level with the matrix after that: 805 km against 782 km at 364 days, both far better than persistence (1,227 km)

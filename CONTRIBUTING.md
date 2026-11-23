@@ -36,7 +36,7 @@ The tests need no data and finish in seconds. Besides the shared helpers, they c
 3. Add it to `STEPS` in `agulhas/pipeline.py` after every step whose output it reads (or to `TOOLS` if it only reads outputs), with `agulhas_only=True` if it needs the Agulhas coasts, routes or winds. Add the dependency to `tests/test_pipeline.py` if the order matters.
 4. Add a row to `docs/pipeline.md`; the tests fail until it is there.
 5. Name every output with `setting_tag` (or the narrower tag the step depends on), so runs at other settings never overwrite each other.
-6. After the step runs, add its key numbers to the checklist in `Research.md` and the Status section of the README.
+6. After the step runs, add its key numbers to the checklist in `Research.md`.
 
 ## Rules the code keeps
 
