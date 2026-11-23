@@ -70,6 +70,7 @@ STEPS = [
     Step("risk_atlas", "coast.risk_atlas", agulhas_only=True),
     Step("hypothesis_tests", "validation.hypothesis_tests"),
     Step("decorrelation_time", "exploration.decorrelation_time"),
+    Step("mean_flow_skill", "validation.mean_flow_skill"),
     Step("oil_windage", "operators.oil_windage", agulhas_only=True),
     Step("spill_hindcasts", "validation.spill_hindcasts", agulhas_only=True),
     Step("source_sink", "whole_box.source_sink"),
